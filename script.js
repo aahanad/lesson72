@@ -24,7 +24,7 @@ themeButtons.forEach((btn)=>{
         openMenu(false);
     })
 })
-document.addEvenetListener('DOMContentLoaded',function(){
+document.addEventListener('DOMContentLoaded',function(){
     //NAVIGATION BETWEEN PAGES
     const allViews=[
         document.getElementById("explore"),
@@ -42,20 +42,20 @@ const allNavButtons=[
 ]
 const title= document.getElementById("search-title")
 const subtitle=document.getElementById("search-description")
-const filterCategory=("category-filter")
+const filterCategory=document.getElementById("category-filter")
 const filterSeason=document.getElementById("season-filter")
 const filterIngredient=document.getElementById("filterIngredient")
 const ingredientFilterContainer=document.getElementById("ingredientFilterContainer")
 let currentMode='featured';
 function showPage(viewId, buttonId){
-    for(let i=0;i<allViews.length;i++){allviews[i].classList.remove('active-view');
+    for(let i=0;i<allViews.length;i++){allViews[i].classList.remove('active-view');
     }
     for(let i=0;i<allNavButtons.length;i++){allNavButtons[i].classList.remove('active');
 
     }
     ingredientFilterContainer.classList.add('hidden');
     document.getElementById(viewId).classList.add('active-view')
-    document.getElementById.apply(buttonId).classList.add('active');
+    document.getElementById(buttonId).classList.add('active');
 
 
 }
@@ -63,9 +63,14 @@ function showPage(viewId, buttonId){
 document.getElementById('featured').addEventListener('click',function(){
     showPage('explore','featured')
     currentMode='featured'
+    title.innerHTML='Explore<span>Recipes</span>';
+    subtitle.textContext='Find the perfect bake for any occasion!';
+    filterCategory.value="";
+    filterSeason.value="";
+    filterIngredient.value="";
 })
 document.getElementById('saved').addEventListener('click',function(){
-    showPage('ViewSaved','saved')
+    showPage('viewSaved','saved')
     currentMode='saved'
 })
 document.getElementById('by-ingredient').addEventListener('click',function(){
