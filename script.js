@@ -76,10 +76,16 @@ document.getElementById('saved').addEventListener('click',function(){
 document.getElementById('by-ingredient').addEventListener('click',function(){
     showPage('explore','by-ingredient')
     currentMode='ingredients'
+    title.innerHTML='By<span>Ingredient</span>';
+    subtitle.textContext='Got something in the pantry? Find what to make!';
+    ingredientFilterContainer.classList.remove('hidden');
 })
 document.getElementById('seasonal').addEventListener('click',function(){
     showPage('explore','seasonal')
     currentMode='seasonal'
+    title.innerHTML='Seasonal<span>Baking</span>';
+    subtitle.textContext='Pies for Fall, Sugar Cookies for Winter!';
+
 })
 document.getElementById('baking-tips').addEventListener('click',function(){
     showPage('viewTips','baking-tips')
